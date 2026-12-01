@@ -1,0 +1,16 @@
+# Dependências: instaladas pela Vercel/npm a partir do package-lock.json.
+# Nunca versionar — os binários são específicos do sistema operacional.
+node_modules/
+
+# Saída do build (gerada no deploy)
+dist/
+
+# Vercel
+.vercel/
+
+# Logs e arquivos locais
+npm-debug.log*
+*.log
+.env*.local
+.DS_Store
+Thumbs.db
