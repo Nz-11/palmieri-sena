@@ -1,0 +1,254 @@
+@import 'tailwindcss';
+
+/* Estado do header controlado via atributos no <html> (sem re-render do React) */
+@custom-variant scrolled (html[data-scrolled] &);
+@custom-variant in-hero (html[data-in-hero] &);
+
+@theme {
+  /* Identidade Palmieri & Sena: preto + dourado */
+  --color-ink: #080808; /* background principal */
+  --color-charcoal: #111111; /* background secundário */
+  --color-card: #161616; /* background de cards */
+  --color-abyss: #080808; /* alias do principal (loader, html) */
+  --color-champagne: #c5a477; /* dourado principal */
+  --color-gold-light: #dfc18f; /* dourado claro */
+  --color-cream: #f5f0e8; /* texto principal */
+  --color-ash: #a6a099; /* texto secundário */
+
+  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-abyss);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply font-sans text-cream;
+    font-feature-settings: 'kern';
+    font-variant-numeric: lining-nums;
+  }
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-champagne);
+    outline-offset: 4px;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-sans text-[0.68rem] font-medium tracking-[0.32em] uppercase;
+  }
+  .display {
+    @apply font-serif font-light tracking-[-0.01em];
+    line-height: 0.98;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-16;
+  }
+  .hairline {
+    @apply block h-px origin-left bg-champagne/70;
+  }
+  .line-mask {
+    @apply block overflow-hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+}
+
+/* Grão de filme: textura sutil sobre todo o site */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Linha do indicador de scroll */
+.scroll-cue-line {
+  position: relative;
+  overflow: hidden;
+}
+.scroll-cue-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-champagne);
+  transform: translateY(-100%);
+  animation: cue 2.4s var(--ease-silk) infinite;
+}
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  55% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .scroll-cue-line::after {
+    animation: none;
+  }
+}
+
+/* Hero: a "câmera" tem a proporção exata de hero.png e cobre o palco.
+   Centralizada pela propriedade `translate` para que o GSAP (transform)
+   aplique zoom e enquadramentos por cima. */
+.hero-cam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100svh * 1672 / 941));
+  aspect-ratio: 1672 / 941;
+  translate: -50% -50%;
+  transform-origin: 50% 50%;
+}
+/* Bordas da fotografia dissolvidas no fundo (integração sem emenda) */
+.hero-photo {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 88%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 88%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Camada de fundo global: a cor é interpolada pelo GSAP entre as seções */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-ink);
+  pointer-events: none;
+}
+
+
+/* ── Botões flutuantes de contato (WhatsApp / Instagram) ── */
+.float-contact .float-btn {
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  pointer-events: none;
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.8), 0 0 0 0 rgba(197, 164, 119, 0);
+  transition:
+    opacity 0.9s var(--ease-silk),
+    transform 0.9s var(--ease-silk),
+    box-shadow 0.6s var(--ease-silk);
+  transition-delay: calc(var(--i) * 0.12s + 0.2s), calc(var(--i) * 0.12s + 0.2s), 0s;
+}
+.float-contact[data-show] .float-btn {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.float-btn-ring {
+  background: conic-gradient(from 210deg, #8a6f48, #dfc18f 25%, #8a6f48 50%, #c5a477 75%, #8a6f48);
+  opacity: 0.75;
+  transition: opacity 0.6s var(--ease-silk);
+}
+.float-btn-sheen {
+  background: linear-gradient(105deg, transparent 30%, rgba(223, 193, 143, 0.28) 50%, transparent 70%);
+  transition: transform 0.9s var(--ease-silk);
+}
+@media (hover: hover) {
+  .float-contact[data-show] .float-btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.85), 0 0 22px -2px rgba(197, 164, 119, 0.45);
+    transition-delay: 0s;
+  }
+  .float-btn:hover .float-btn-ring {
+    opacity: 1;
+  }
+  .float-btn:hover .float-btn-sheen {
+    transform: translateX(200%);
+  }
+}
+.float-contact[data-show] .float-btn:focus-visible {
+  outline-offset: 3px;
+  box-shadow: 0 0 22px -2px rgba(197, 164, 119, 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-contact .float-btn,
+  .float-btn-sheen {
+    transition: opacity 0.3s linear;
+    transform: none !important;
+  }
+}
+
+/* ── Nossos Serviços: cards ── */
+.service-card {
+  box-shadow: 0 20px 40px -28px rgba(0, 0, 0, 0.9);
+  transition:
+    transform 0.7s var(--ease-silk),
+    border-color 0.7s var(--ease-silk),
+    box-shadow 0.7s var(--ease-silk);
+}
+@media (hover: hover) {
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(197, 164, 119, 0.45);
+    box-shadow:
+      0 30px 50px -30px rgba(0, 0, 0, 0.95),
+      0 0 40px -12px rgba(197, 164, 119, 0.28);
+  }
+}
+.service-cta {
+  background: linear-gradient(135deg, #dfc18f 0%, #c5a477 45%, #a8875a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.45), 0 8px 20px -12px rgba(197, 164, 119, 0.6);
+  transition:
+    filter 0.5s var(--ease-silk),
+    box-shadow 0.5s var(--ease-silk);
+}
+.service-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  translate: -110% 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 248, 230, 0.55) 50%, transparent 70%);
+  transition: translate 0.9s var(--ease-silk);
+}
+.service-cta:hover {
+  filter: brightness(1.06);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.5), 0 10px 26px -10px rgba(197, 164, 119, 0.75);
+}
+.service-cta:hover::before {
+  translate: 110% 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-cta::before {
+    transition: none;
+  }
+  .service-card:hover {
+    transform: none;
+  }
+}
