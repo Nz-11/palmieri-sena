@@ -60,11 +60,11 @@ export const office = {
   eyebrow: 'O Escritório',
   lead: 'A Palmieri & Sena surgiu do desejo de construir uma advocacia que colocasse as pessoas no centro de cada atuação.',
   body: [
-    'À frente do escritório está Letícia Palmieri, CEO e fundadora, cuja trajetória profissional em diferentes escritórios de advocacia permitiu conhecer distintas formas de exercer a profissão e desenvolver uma percepção própria sobre o que realmente importa na relação entre advogado e cliente.',
+    'À frente do escritório está Lethicia Palmieri, CEO e fundadora, cuja trajetória profissional em diferentes escritórios de advocacia permitiu conhecer distintas formas de exercer a profissão e desenvolver uma percepção própria sobre o que realmente importa na relação entre advogado e cliente.',
     'Dessa experiência nasceu a vontade de construir um escritório com identidade própria, pautado pela proximidade, pela escuta e pela responsabilidade, sem abrir mão da técnica e da estratégia necessárias a cada caso.',
   ],
   /** trecho do texto destacado tipograficamente (não altera o texto) */
-  highlight: 'Letícia Palmieri',
+  highlight: 'Lethicia Palmieri',
   signature: 'Palmieri & Sena',
   images: {
     primary: null as string | null, // ex.: '/images/escritorio-fachada.jpg'
@@ -214,8 +214,8 @@ export const team = {
   eyebrow: { one: 'Nossa profissional', many: 'Nossos profissionais' },
   members: [
     {
-      name: 'Letícia Palmieri Sena Oliveira',
-      nameLines: ['Letícia', 'Palmieri Sena', 'Oliveira'],
+      name: 'Lethicia Palmieri Sena Oliveira',
+      nameLines: ['Lethicia', 'Palmieri Sena', 'Oliveira'],
       highlightLine: 1,
       role: 'Advocacia com excelência, estratégia e atendimento humanizado.',
       registry: null, // [EDITAR] ex.: 'OAB/SP 000.000'
