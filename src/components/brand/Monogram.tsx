@@ -1,3 +1,6 @@
+import { brand } from '../../content/site'
+import { LogoSlot } from './LogoSlot'
+
 /**
  * SÍMBOLO DA MARCA — versão provisória.
  * Substitua o conteúdo do <svg> pelo símbolo oficial da Palmieri & Sena
@@ -13,5 +16,21 @@ export function Monogram({ className = '', strokeWidth = 1 }: { className?: stri
       <path d="M10 23l-3.5 9h7zM30 23l-3.5 9h7z" vectorEffect="non-scaling-stroke" />
       <circle cx="20" cy="11" r="1.4" fill="currentColor" stroke="none" />
     </svg>
+  )
+}
+
+/**
+ * Monograma oficial (arquivo em /public/brand, ver brand.logos.monogram);
+ * enquanto ele não for enviado, exibe o símbolo provisório acima.
+ */
+export function BrandMonogram({ className = '', onResolve }: { className?: string; onResolve?: (official: boolean) => void }) {
+  return (
+    <LogoSlot
+      src={brand.logos.monogram}
+      alt={brand.name}
+      className={`${className} object-contain`}
+      fallback={<Monogram className={className} />}
+      onResolve={onResolve}
+    />
   )
 }

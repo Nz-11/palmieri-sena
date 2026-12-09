@@ -1,76 +1,70 @@
 import { ArrowUpRight } from 'lucide-react'
-import { contact } from '../content/site'
-import { Monogram } from '../components/brand/Monogram'
+import { contact, social } from '../content/site'
 
-const digits = (s: string) => s.replace(/[^\d+]/g, '')
+/** Trecho final do título exibido em itálico (apenas tipografia; o texto não muda). */
+const TITLE_ACCENT = 'com uma conversa.'
 
-/** Contato: preto principal, tipografia creme e CTA dourado. */
+/** Contato: bege institucional, título em verde e botão de destaque (WhatsApp, verde). */
 export function Contact() {
-  const info = [
-    { label: 'E-mail', lines: [contact.email], href: `mailto:${contact.email}` },
-    { label: 'Telefone', lines: [contact.phone, `WhatsApp ${contact.whatsapp}`], href: `tel:${digits(contact.phone)}` },
-    { label: 'Endereço', lines: contact.address, href: contact.mapUrl ?? undefined },
-    { label: 'Atendimento', lines: [contact.hours] },
-  ]
+  const [before] = contact.title.split(TITLE_ACCENT)
+  const hasAccent = contact.title.endsWith(TITLE_ACCENT)
 
   return (
-    <section id="contato" data-header-theme="dark" data-bg="#080808" className="relative overflow-hidden py-28 text-cream md:py-44">
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(55% 50% at 82% 18%, rgba(197,164,119,0.08), transparent 70%)' }} />
-      <Monogram className="pointer-events-none absolute top-24 -right-20 h-[62vh] w-auto text-champagne/[0.05]" />
+    <section id="contato" data-header-theme="dark" data-bg="#e5d8c8" className="relative overflow-hidden py-28 text-green-ink md:py-44">
+      {/* brilho e arcos dourados discretos (eco dos anéis da Hero) */}
+      {/* o brilho nasce abaixo da borda superior: durante a transição de cor do fundo
+          (verde → bege) ele não aparece sobre o verde da seção anterior */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: 'radial-gradient(55% 60% at 82% 38%, rgba(251,247,240,0.7), transparent 70%)',
+          maskImage: 'linear-gradient(to bottom, transparent 0%, #000 40%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 40%)',
+        }}
+      />
+      <svg aria-hidden viewBox="0 0 600 600" className="pointer-events-none absolute -right-40 -bottom-56 h-[40rem] w-[40rem] text-champagne/40 md:-right-24 md:-bottom-72 md:h-[56rem] md:w-[56rem]">
+        {[290, 225, 160].map((r) => (
+          <circle key={r} cx="300" cy="300" r={r} fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        ))}
+      </svg>
+
       <div className="container-x relative">
-        <span data-fade className="eyebrow flex items-center gap-4 text-champagne">
+        <span data-fade className="eyebrow flex items-center gap-4 text-gold-deep">
           <span className="hairline w-10" />
-          05 — {contact.eyebrow}
+          04 — {contact.eyebrow}
         </span>
 
-        <div className="mt-8 grid gap-12 md:grid-cols-12 md:items-end">
-          <h2 data-split className="display text-[3rem] md:col-span-8 md:text-[5.4rem] lg:text-[7rem]">
-            {contact.title[0]} <em className="text-champagne">{contact.title[1]}</em>
+        <div className="mt-8 grid gap-12 md:grid-cols-12 md:items-end md:gap-10">
+          <h2 data-split className="display text-[2.7rem] leading-[1.02] text-forest md:col-span-8 md:text-[4.6rem] lg:text-[6rem]">
+            {hasAccent ? (
+              <>
+                {before}
+                <em className="text-moss">{TITLE_ACCENT}</em>
+              </>
+            ) : (
+              contact.title
+            )}
           </h2>
-          <div className="md:col-span-4">
-            <p data-fade className="text-[0.95rem] leading-[1.8] text-ash">
+          <div className="md:col-span-4 md:pb-3">
+            <span data-line className="hairline mb-8 w-16" />
+            <p data-fade className="text-[1rem] leading-[1.85] text-green-mute md:text-[1.05rem]">
               {contact.text}
             </p>
             <a
               data-fade="0.15"
-              href={`mailto:${contact.email}`}
-              className="group relative mt-10 inline-flex items-center gap-6 overflow-hidden border border-champagne/70 bg-champagne/[0.06] px-8 py-5 text-gold-light text-[0.7rem] font-medium tracking-[0.28em] uppercase"
+              href={social.whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${contact.cta} pelo WhatsApp (abre em nova aba)`}
+              className="service-cta group relative mt-10 inline-flex items-center gap-5 overflow-hidden rounded-full py-5 pr-7 pl-9 text-[0.72rem] font-semibold tracking-[0.28em] text-ivory uppercase"
             >
-              <span aria-hidden className="absolute inset-0 origin-left scale-x-0 bg-champagne transition-transform duration-700 ease-[var(--ease-silk)] group-hover:scale-x-100" />
-              <span className="relative transition-colors duration-500 group-hover:text-ink">{contact.cta}</span>
-              <ArrowUpRight className="relative size-4 transition-[color,transform] duration-500 group-hover:rotate-45 group-hover:text-ink" strokeWidth={1.25} />
+              <span className="relative">{contact.cta}</span>
+              <span aria-hidden className="relative flex size-8 items-center justify-center rounded-full border border-champagne/60 transition-[transform,background-color,border-color] duration-500 ease-[var(--ease-silk)] group-hover:rotate-45 group-hover:border-champagne group-hover:bg-champagne/20">
+                <ArrowUpRight className="size-4" strokeWidth={1.5} />
+              </span>
             </a>
           </div>
-        </div>
-
-        <div data-stagger className="mt-24 grid gap-10 border-t border-champagne/15 pt-12 sm:grid-cols-2 md:mt-32 lg:grid-cols-4">
-          {info.map((item) => (
-            <div key={item.label}>
-              <span className="eyebrow text-champagne">{item.label}</span>
-              <div className="mt-4 space-y-1 font-serif text-[1.3rem] leading-snug font-light">
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    className="block transition-colors hover:text-champagne"
-                    target={item.href.startsWith('http') ? '_blank' : undefined}
-                    rel="noreferrer"
-                  >
-                    {item.lines.map((l) => (
-                      <span key={l} className="block break-words">
-                        {l}
-                      </span>
-                    ))}
-                  </a>
-                ) : (
-                  item.lines.map((l) => (
-                    <span key={l} className="block">
-                      {l}
-                    </span>
-                  ))
-                )}
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

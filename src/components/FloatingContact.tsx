@@ -12,24 +12,25 @@ function InstagramIcon() {
   )
 }
 
-function FloatButton({ href, label, index, children }: { href: string; label: string; index: number; children: ReactNode }) {
+function FloatButton({ href, label, index, wa = false, children }: { href: string; label: string; index: number; wa?: boolean; children: ReactNode }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${label} (abre em nova aba)`}
-      className="float-btn group relative flex size-12 items-center justify-center rounded-full md:size-[3.4rem]"
+      className="float-btn group relative flex size-12 items-center justify-center rounded-full md:size-[3.5rem]"
       style={{ '--i': index } as CSSProperties}
     >
-      {/* anel dourado + núcleo preto */}
+      {/* halo discreto (WhatsApp) + filete dourado + núcleo verde */}
+      {wa && <span aria-hidden className="float-btn-pulse absolute inset-0 rounded-full" />}
       <span aria-hidden className="float-btn-ring absolute inset-0 rounded-full" />
-      <span aria-hidden className="absolute inset-[1.5px] rounded-full bg-[radial-gradient(120%_120%_at_30%_20%,#1c1915_0%,#0b0a09_60%)]" />
+      <span aria-hidden className={`float-btn-core absolute inset-[1.5px] rounded-full ${wa ? 'float-btn-core--wa' : ''}`} />
       {/* reflexo que atravessa no hover */}
       <span aria-hidden className="absolute inset-[1.5px] overflow-hidden rounded-full">
         <span className="float-btn-sheen absolute inset-y-0 -left-full w-full" />
       </span>
-      <span className="relative text-champagne transition-colors duration-500 group-hover:text-gold-light">{children}</span>
+      <span className={`relative transition-colors duration-500 ${wa ? 'text-ivory' : 'text-champagne group-hover:text-gold-light'}`}>{children}</span>
 
       {/* tooltip (somente dispositivos com mouse / foco por teclado) */}
       <span
@@ -56,8 +57,8 @@ export function FloatingContact({ show }: { show: boolean }) {
       <FloatButton href={social.instagram.href} label={social.instagram.label} index={0}>
         <InstagramIcon />
       </FloatButton>
-      <FloatButton href={social.whatsapp.href} label={social.whatsapp.label} index={1}>
-        <WhatsAppIcon className="size-[1.3rem] md:size-[1.4rem]" />
+      <FloatButton href={social.whatsapp.href} label={social.whatsapp.label} index={1} wa>
+        <WhatsAppIcon className="size-[1.4rem] md:size-[1.5rem]" />
       </FloatButton>
     </nav>
   )

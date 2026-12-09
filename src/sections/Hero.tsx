@@ -3,6 +3,8 @@ import { gsap, ScrollTrigger } from '../lib/gsap'
 import { brand, hero } from '../content/site'
 import { Dust, dustState } from '../components/Dust'
 import { HeroRings } from '../components/HeroRings'
+import { LogoSlot } from '../components/brand/LogoSlot'
+import { BrandMonogram } from '../components/brand/Monogram'
 import { isLowPowerDevice } from '../lib/device'
 import { createFrameSequence, type FrameSequence } from '../lib/frameSequence'
 
@@ -14,7 +16,13 @@ const SPIN = { start: 0, end: 7.6 }
 
 /** Cor do fundo da própria fotografia — integra imagem e página sem emenda. */
 const IMAGE_BG = '#0e0d0c'
-const PAGE_BLACK = '#080808'
+/** Verde profundo do site (--color-ink): onde a Hero assenta ao final. */
+const PAGE_GREEN = '#253122'
+/**
+ * Véu verde em modo "screen": eleva apenas os pretos da fotografia para o
+ * verde institucional profundo, preservando o bronze e as luzes douradas.
+ */
+const GREEN_LIFT = '#13210f'
 
 /**
  * Enquadramento da "câmera": o ponto (fx, fy) da imagem (0–1) é levado
@@ -32,7 +40,7 @@ const SHOTS: Record<'desktop' | 'mobile', Record<'base' | 'face' | 'scales' | 'p
     plate: { fx: 0.5, fy: 0.5, s: 0.74, sx: 0.725, sy: 0.5 },
   },
   mobile: {
-    base: { fx: 0.5, fy: 0.5, s: 0.7, sx: 0.5, sy: 0.6 },
+    base: { fx: 0.5, fy: 0.5, s: 0.7, sx: 0.5, sy: 0.68 },
     face: { fx: 0.5, fy: 0.4, s: 0.85, sx: 0.5, sy: 0.66 },
     scales: { fx: 0.5, fy: 0.42, s: 0.8, sx: 0.5, sy: 0.36 },
     plate: { fx: 0.5, fy: 0.51, s: 0.5, sx: 0.5, sy: 0.705 },
@@ -96,6 +104,8 @@ export function Hero({ reduced, play, onReady }: Props) {
   const shotVars = (shot: Shot) => ({
     x: () => (shot.sx - 0.5) * stage.current!.clientWidth - (shot.fx - 0.5) * cam.current!.offsetWidth * shot.s,
     y: () => (shot.sy - 0.5) * stage.current!.clientHeight - (shot.fy - 0.5) * cam.current!.offsetHeight * shot.s,
+    xPercent: -50, // centraliza a câmera no palco (ver .hero-cam)
+    yPercent: -50,
     scale: shot.s,
     rotation: shot.r ?? 0,
     rotationX: lite ? 0 : (shot.rx ?? 0),
@@ -120,12 +130,10 @@ export function Hero({ reduced, play, onReady }: Props) {
       gsap.set('[data-ring-dot]', { autoAlpha: 0 })
       gsap.set('[data-rings]', { autoAlpha: 0, scale: 0.94 })
       gsap.set('[data-light]', { opacity: 0 })
-      gsap.set('[data-wm-char]', { yPercent: 115 })
-      gsap.set('[data-wm-desc]', { autoAlpha: 0, letterSpacing: '1.4em' })
-      gsap.set('[data-hero-line]', { yPercent: 115 })
+      gsap.set('[data-hero-logo]', { autoAlpha: 0, y: 18, scale: 0.96 })
       gsap.set('[data-hero-fade]', { autoAlpha: 0, y: 18 })
-      gsap.set('[data-hero-rule]', { scaleX: 0 })
-      gsap.set('[data-intro="header"]', { autoAlpha: 0, y: -14 })
+      // o cabeçalho fica fora da seção: alvo resolvido no documento
+      gsap.set(document.querySelector('[data-intro="header"]'), { autoAlpha: 0, y: -14 })
     }, section)
     return () => ctx.revert()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -135,6 +143,9 @@ export function Hero({ reduced, play, onReady }: Props) {
   useEffect(() => {
     if (!play || reduced) return
     const ctx = gsap.context(() => {
+      const header = document.querySelector('[data-intro="header"]')
+      // a tipografia provisória só existe enquanto o logotipo oficial não for enviado
+      const wordmark = !!section.current?.querySelector('[data-wm-char]')
       const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
       tl.to('[data-shade]', { autoAlpha: 0, duration: 1.6, ease: 'power2.inOut' }, 0)
         // a luz dourada nasce antes da escultura
@@ -156,12 +167,16 @@ export function Hero({ reduced, play, onReady }: Props) {
         .to('[data-sweep]', { autoAlpha: 0, duration: 0.8 }, 3.3)
         .to('[data-light]', { opacity: 0.4, duration: 2.4, ease: 'sine.inOut' }, 2.2)
         .to(dustState, { intensity: 1, duration: 3, ease: 'power1.inOut' }, 1)
-        .to('[data-wm-char]', { yPercent: 0, duration: 1.8, stagger: 0.035 }, 2.0)
-        .to('[data-wm-desc]', { autoAlpha: 1, letterSpacing: '0.75em', duration: 2.4 }, 2.6)
-        .to('[data-hero-rule]', { scaleX: 1, duration: 1.8, ease: 'expo.inOut' }, 2.8)
-        .to('[data-hero-line]', { yPercent: 0, duration: 1.5, stagger: 0.12 }, 3.0)
-        .to('[data-intro="header"]', { autoAlpha: 1, y: 0, duration: 1.4, ease: 'power3.out' }, 3.1)
-        .to('[data-hero-fade]', { autoAlpha: 1, y: 0, duration: 1.3, stagger: 0.14, ease: 'power3.out' }, 3.4)
+        // logotipo (monograma + PALMIERI & SENA): o conteúdo do espaço pode ser o
+        // arquivo oficial ou o provisório, por isso os estados iniciais vêm daqui
+        .to('[data-hero-logo]', { autoAlpha: 1, y: 0, scale: 1, duration: 2.2, ease: 'power3.out' }, 1.8)
+      if (wordmark) {
+        tl.fromTo('[data-wm-char]', { yPercent: 115 }, { yPercent: 0, duration: 1.8, stagger: 0.035 }, 2.0)
+          .fromTo('[data-wm-desc]', { autoAlpha: 0, letterSpacing: '1.4em' }, { autoAlpha: 1, letterSpacing: '0.75em', duration: 2.4 }, 2.6)
+          .fromTo('[data-hero-rule]', { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: 'expo.inOut' }, 2.8)
+      }
+      if (header) tl.to(header, { autoAlpha: 1, y: 0, duration: 1.4, ease: 'power3.out' }, 3.1)
+      tl.to('[data-hero-fade]', { autoAlpha: 1, y: 0, duration: 1.3, stagger: 0.14, ease: 'power3.out' }, 3.4)
 
     }, section)
     return () => ctx.revert()
@@ -191,6 +206,7 @@ export function Hero({ reduced, play, onReady }: Props) {
   // Timeline vinculada ao scroll — totalmente reversível
   useLayoutEffect(() => {
     if (reduced) {
+      const root = section.current!
       // Movimento reduzido: sem câmera nem textos animados, mas a rotação continua —
       // ela é comandada pelo próprio scroll do usuário (nada se move sozinho).
       const header = ScrollTrigger.create({
@@ -203,7 +219,14 @@ export function Hero({ reduced, play, onReady }: Props) {
         trigger: section.current,
         start: 'top top',
         end: 'bottom bottom',
-        onUpdate: (self) => seq.current?.seek(self.progress),
+        onUpdate: (self) => {
+          seq.current?.seek(self.progress)
+          // sem animação: a assinatura apenas sai de cena quando os textos sobem
+          const hide = self.progress > 0.06
+          root.querySelectorAll<HTMLElement>('[data-hero-left], [data-hero-right]').forEach((el) => {
+            el.style.visibility = hide ? 'hidden' : ''
+          })
+        },
       })
       return () => {
         header.kill()
@@ -314,15 +337,15 @@ export function Hero({ reduced, play, onReady }: Props) {
           { clipPath: PLATE_CLIP[mobile ? 'mobile' : 'desktop'], duration: 1.9, ease: 'power2.inOut' },
           7.6,
         )
-          // Luz dourada que se abre atrás do quadro enquanto o fundo assenta no preto do site
+          // Luz dourada que se abre atrás do quadro enquanto o fundo assenta no verde do site
           .to(
             stage.current,
             {
               keyframes: [
-                { backgroundColor: '#17130e', duration: 0.5 },
-                { backgroundColor: '#1d1913', duration: 0.5 },
-                { backgroundColor: '#121110', duration: 0.45 },
-                { backgroundColor: PAGE_BLACK, duration: 0.45 },
+                { backgroundColor: '#2b3222', duration: 0.5 },
+                { backgroundColor: '#343826', duration: 0.5 },
+                { backgroundColor: '#2a3424', duration: 0.45 },
+                { backgroundColor: PAGE_GREEN, duration: 0.45 },
               ],
               ease: 'sine.inOut',
             },
@@ -354,7 +377,7 @@ export function Hero({ reduced, play, onReady }: Props) {
     <section
       id="top"
       ref={section}
-      className={reduced ? 'relative h-[300vh]' : 'relative h-[440vh] md:h-[560vh]'}
+      className={reduced ? 'relative' : 'relative h-[440vh] md:h-[560vh]'}
       aria-label="Apresentação"
     >
       <div ref={stage} className="sticky top-0 h-[100svh] w-full overflow-hidden" style={{ backgroundColor: IMAGE_BG }}>
@@ -452,7 +475,9 @@ export function Hero({ reduced, play, onReady }: Props) {
             style={{ background: 'radial-gradient(130% 95% at 50% 42%, transparent 52%, rgba(8, 7, 6, 0.7) 100%)' }}
           />
           <div data-mobile-fade className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-[#0e0d0c] via-[#0e0d0c]/70 to-transparent md:hidden" />
-          <div data-shade className="pointer-events-none invisible absolute inset-0 bg-[#060505]" />
+          {/* Paleta institucional: pretos da cena elevados ao verde profundo */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 mix-blend-screen" style={{ backgroundColor: GREEN_LIFT }} />
+          <div data-shade className="pointer-events-none invisible absolute inset-0 bg-[#121a10]" />
         </div>
 
         {/* Filete dourado do quadro final */}
@@ -462,45 +487,46 @@ export function Hero({ reduced, play, onReady }: Props) {
           className="pointer-events-none invisible absolute top-[calc(46%-10px)] right-[calc(6%-10px)] bottom-[calc(5%-10px)] left-[calc(6%-10px)] border border-champagne/60 md:top-[calc(12%-16px)] md:right-[calc(5%-16px)] md:bottom-[calc(12%-16px)] md:left-[calc(50%-16px)]"
         />
 
-        {/* ── Abertura: assinatura à esquerda, posicionamento à direita ── */}
+        {/* ── Abertura: assinatura à esquerda, indicação de rolagem à direita ── */}
         <div className="absolute inset-0 z-30 text-cream">
           <div className="container-x flex h-full flex-col justify-between pt-28 pb-10 md:flex-row md:items-center md:pt-0 md:pb-0">
-            <div data-hero-left className="text-center md:text-left">
-              <h1 className="display text-[12.5vw] leading-[0.9] tracking-[0.02em] md:text-[6.2vw]">
-                <span className="sr-only">
-                  {brand.name} {brand.descriptor}
-                </span>
-                <span aria-hidden className="flex flex-col items-center md:items-start">
-                  <Chars text={brand.first.toUpperCase()} />
-                  <span className="flex gap-[0.22em]">
-                    <Chars text="&" className="text-champagne italic" />
-                    <Chars text={brand.second.toUpperCase()} />
-                  </span>
-                </span>
+            {/* Aplicação de destaque: monograma + PALMIERI & SENA.
+                Com o arquivo oficial (brand.logos.full) ele ocupa este espaço;
+                sem ele, monograma provisório + nome em tipografia. */}
+            <div data-hero-left className="flex flex-col items-center text-center md:items-start md:text-left">
+              <h1 className="sr-only">
+                {brand.name} {brand.descriptor}
               </h1>
-              <span aria-hidden className="mt-4 flex items-center justify-center gap-4 md:mt-7 md:justify-start">
-                <span data-hero-rule className="hairline hidden w-12 md:block" />
-                <span data-wm-desc className="text-[0.62rem] font-medium tracking-[0.75em] text-champagne uppercase md:text-xs">
-                  {brand.descriptor}
-                </span>
-              </span>
+              <div data-hero-logo>
+                <LogoSlot
+                  src={brand.logos.full}
+                  alt=""
+                  className="w-[72vw] max-w-[26rem] object-contain drop-shadow-[0_6px_30px_rgba(0,0,0,0.45)] md:w-[30vw] md:max-w-[30rem]"
+                  fallback={
+                    <div aria-hidden className="flex flex-col items-center md:items-start">
+                      <BrandMonogram className="mb-3 h-11 w-auto text-champagne md:mb-8 md:h-[5.5vw] md:max-h-24 md:min-h-14" />
+                      <span className="display flex flex-col items-center text-[11vw] leading-[0.9] tracking-[0.02em] md:items-start md:text-[6.2vw]">
+                        <Chars text={brand.first.toUpperCase()} />
+                        <span className="flex gap-[0.22em]">
+                          <Chars text="&" className="text-champagne italic" />
+                          <Chars text={brand.second.toUpperCase()} />
+                        </span>
+                      </span>
+                      <span className="mt-4 flex items-center justify-center gap-4 md:mt-7 md:justify-start">
+                        <span data-hero-rule className="hairline hidden w-12 md:block" />
+                        <span data-wm-desc className="text-[0.62rem] font-medium tracking-[0.75em] text-champagne uppercase md:text-xs">
+                          {brand.descriptor}
+                        </span>
+                      </span>
+                    </div>
+                  }
+                />
+              </div>
             </div>
 
             <div data-hero-right className="flex flex-col items-start md:max-w-[22rem] md:items-end md:text-right">
-              <h2 className="display text-[2.2rem] md:text-[2.9rem] lg:text-[3.4rem]">
-                {hero.headline.map((line, i) => (
-                  <span key={i} className="line-mask">
-                    <span data-hero-line className={`block ${i === 1 ? 'text-champagne italic' : ''}`}>
-                      {line}
-                    </span>
-                  </span>
-                ))}
-              </h2>
-              <p data-hero-fade className="mt-5 max-w-[21rem] text-[0.82rem] leading-relaxed text-cream/70 md:mt-7">
-                {hero.intro}
-              </p>
               {!reduced && (
-                <span data-hero-fade className="mt-8 hidden items-center gap-4 text-cream/70 md:flex">
+                <span data-hero-fade className="hidden items-center gap-4 text-cream/70 md:flex">
                   <span className="text-[0.58rem] tracking-[0.36em] uppercase">{hero.scrollLabel}</span>
                   <span className="scroll-cue-line block h-10 w-px bg-cream/15" />
                 </span>
@@ -526,22 +552,19 @@ export function Hero({ reduced, play, onReady }: Props) {
         {!reduced && (
           <div data-ch1 className="absolute inset-x-0 top-24 z-30 text-cream md:top-1/2 md:-translate-y-1/2">
             <div className="container-x">
-              <div className="max-w-xl">
+              <div className="md:max-w-[48%]">
                 <span data-ch1-fade className="eyebrow invisible flex items-center gap-4 text-champagne opacity-0">
                   <span className="hairline w-10" />
                   {hero.chapterOne.eyebrow}
                 </span>
-                <p className="display mt-5 text-[2.4rem] md:text-[4rem] lg:text-[4.8rem]">
-                  {hero.chapterOne.lines.map((l) => (
+                <p className="display mt-5 text-[7vw] leading-[1.06] sm:text-[2.2rem] md:text-[clamp(1.7rem,3.3vw,3.7rem)]">
+                  {hero.chapterOne.lines.map((l, i) => (
                     <span key={l} className="line-mask">
-                      <span data-ch1-line className="block">
+                      <span data-ch1-line className={`block whitespace-nowrap ${i >= hero.chapterOne.accentFrom ? 'text-champagne italic' : ''}`}>
                         {l}
                       </span>
                     </span>
                   ))}
-                </p>
-                <p data-ch1-fade className="invisible mt-6 font-serif text-xl text-champagne italic opacity-0 md:text-2xl">
-                  {hero.chapterOne.accent}
                 </p>
               </div>
             </div>
@@ -552,18 +575,18 @@ export function Hero({ reduced, play, onReady }: Props) {
         {!reduced && (
           <div data-ch2 className="absolute inset-x-0 bottom-14 z-30 text-cream md:top-1/2 md:bottom-auto md:-translate-y-1/2">
             <div className="container-x flex justify-end">
-              <div className="flex flex-col items-end gap-3">
+              <div className="flex flex-col items-end gap-3 pr-14 md:pr-0">
                 <span data-ch2-fade className="eyebrow invisible mb-3 text-champagne opacity-0">
                   {hero.chapterTwo.eyebrow}
                 </span>
                 {hero.chapterTwo.words.map((w, i) => (
-                  <div key={w} className="flex items-center gap-5">
-                    <span data-ch2-rule className="hairline w-10 md:w-16" />
+                  <div key={w} className="flex items-center gap-3 md:gap-5">
+                    <span data-ch2-rule className="hairline w-6 md:w-16" />
                     <span data-ch2-fade className="invisible text-[0.6rem] tracking-[0.3em] text-cream/50 opacity-0">
                       0{i + 1}
                     </span>
                     <span className="line-mask">
-                      <span data-ch2-word className="display block text-[2.4rem] md:text-[3.6rem] lg:text-[4.2rem]">
+                      <span data-ch2-word className="display block text-[1.95rem] md:text-[3.4rem] lg:text-[4rem]">
                         {w}
                       </span>
                     </span>
@@ -583,10 +606,10 @@ export function Hero({ reduced, play, onReady }: Props) {
                   <span className="hairline w-10" />
                   {hero.outro.eyebrow}
                 </span>
-                <p className="display mt-6 text-[2.3rem] md:text-[3.6rem] lg:text-[4.6rem]">
+                <p className="display mt-6 text-[7.4vw] leading-[1.04] sm:text-[2.4rem] md:text-[clamp(1.8rem,3.3vw,3.8rem)]">
                   {hero.outro.lines.map((l, i) => (
                     <span key={l} className="line-mask">
-                      <span data-outro-line className={`block ${i === 2 ? 'text-champagne italic' : ''}`}>
+                      <span data-outro-line className={`block whitespace-nowrap ${i === 2 ? 'text-champagne italic' : ''}`}>
                         {l}
                       </span>
                     </span>
@@ -597,6 +620,51 @@ export function Hero({ reduced, play, onReady }: Props) {
           </div>
         )}
       </div>
+
+      {/* Movimento reduzido: os mesmos textos, estáticos, rolando sobre a escultura */}
+      {reduced && (
+        <div className="relative z-30 -mt-[30svh] text-cream">
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-ink/80 to-ink" />
+          <div className="container-x relative grid gap-[28vh] pt-[30svh] pb-[24vh]">
+            <div className="max-w-2xl">
+              <span className="eyebrow flex items-center gap-4 text-champagne">
+                <span className="hairline w-10" />
+                {hero.chapterOne.eyebrow}
+              </span>
+              <p className="display mt-5 text-[2rem] leading-[1.1] md:text-[3.2rem]">
+                {hero.chapterOne.lines.map((l, i) => (
+                  <span key={l} className={i >= hero.chapterOne.accentFrom ? 'text-champagne italic' : ''}>
+                    {l}{' '}
+                  </span>
+                ))}
+              </p>
+            </div>
+            <div className="flex flex-col items-end gap-3 self-end pr-14 md:pr-20">
+              <span className="eyebrow mb-3 text-champagne">{hero.chapterTwo.eyebrow}</span>
+              {hero.chapterTwo.words.map((w, i) => (
+                <div key={w} className="flex items-center gap-5">
+                  <span className="hairline w-10 md:w-16" />
+                  <span className="text-[0.6rem] tracking-[0.3em] text-cream/50">0{i + 1}</span>
+                  <span className="display text-[2.2rem] md:text-[3.4rem]">{w}</span>
+                </div>
+              ))}
+            </div>
+            <div className="max-w-2xl">
+              <span className="eyebrow flex items-center gap-4 text-champagne">
+                <span className="hairline w-10" />
+                {hero.outro.eyebrow}
+              </span>
+              <p className="display mt-6 text-[2rem] leading-[1.1] md:text-[3.2rem]">
+                {hero.outro.lines.map((l, i) => (
+                  <span key={l} className={i === 2 ? 'text-champagne italic' : ''}>
+                    {l}{' '}
+                  </span>
+                ))}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

@@ -41,21 +41,21 @@ export function ArchPlate({
         <defs>
           <radialGradient id={`glow-${id}`} cx="0.25" cy="0.1" r="0.9">
             <stop offset="0" stopColor="#C5A477" stopOpacity="0.55" />
-            <stop offset="0.45" stopColor="#3a3022" stopOpacity="0.35" />
-            <stop offset="1" stopColor="#080808" stopOpacity="0" />
+            <stop offset="0.45" stopColor="#3d4630" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#1e281c" stopOpacity="0" />
           </radialGradient>
           <linearGradient id={`col-${id}`} x1="0" x2="1">
-            <stop offset="0" stopColor="#080808" />
-            <stop offset="0.35" stopColor="#3a3226" />
+            <stop offset="0" stopColor="#1e281c" />
+            <stop offset="0.35" stopColor="#46503a" />
             <stop offset="0.55" stopColor="#DFC18F" stopOpacity="0.45" />
-            <stop offset="1" stopColor="#080808" />
+            <stop offset="1" stopColor="#1e281c" />
           </linearGradient>
           <linearGradient id={`shaft-${id}`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#DFC18F" stopOpacity="0.18" />
             <stop offset="1" stopColor="#DFC18F" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <rect width="400" height="520" fill="#161616" />
+        <rect width="400" height="520" fill="#2c3a29" />
         <rect width="400" height="520" fill={`url(#glow-${id})`} />
 
         {variant === 'arches' &&
@@ -82,8 +82,8 @@ export function ArchPlate({
             {[30, 120, 210, 300].map((x, i) => (
               <g key={x}>
                 <rect x={x} y={60} width={52} height={420} fill={`url(#col-${id})`} opacity={0.85 - i * 0.12} />
-                <rect x={x - 8} y={48} width={68} height={12} fill="#2a2620" opacity={0.7} />
-                <rect x={x - 8} y={480} width={68} height={12} fill="#2a2620" opacity={0.7} />
+                <rect x={x - 8} y={48} width={68} height={12} fill="#1f2a1d" opacity={0.7} />
+                <rect x={x - 8} y={480} width={68} height={12} fill="#1f2a1d" opacity={0.7} />
               </g>
             ))}
             <polygon points="0,0 160,0 400,380 400,520 300,520" fill={`url(#shaft-${id})`} />
@@ -93,8 +93,8 @@ export function ArchPlate({
 
         {variant === 'portrait' && (
           <>
-            <ellipse cx="200" cy="210" rx="62" ry="78" fill="#2a2620" opacity="0.55" />
-            <path d="M70 520 C80 380 140 320 200 320 C260 320 320 380 330 520 Z" fill="#2a2620" opacity="0.45" />
+            <ellipse cx="200" cy="210" rx="62" ry="78" fill="#1f2a1d" opacity="0.55" />
+            <path d="M70 520 C80 380 140 320 200 320 C260 320 320 380 330 520 Z" fill="#1f2a1d" opacity="0.45" />
             <path d="M130 520 V120 A70 70 0 0 1 270 120 V520" fill="none" stroke="#C5A477" strokeOpacity="0.35" strokeWidth="0.8" />
           </>
         )}

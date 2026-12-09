@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { nav, contact } from '../content/site'
-import { Monogram } from './brand/Monogram'
-import { Wordmark } from './brand/Wordmark'
+import { nav, contact, social } from '../content/site'
+import { BrandMonogram } from './brand/Monogram'
 import { scrollToTarget, setScrollLocked } from '../lib/smoothScroll'
 import { gsap } from '../lib/gsap'
 
@@ -63,12 +62,12 @@ export function Header() {
     <>
       <header
         data-intro="header"
-        className="site-header fixed inset-x-0 top-0 z-50 text-cream transition-[color,background-color,backdrop-filter] duration-700 ease-[var(--ease-silk)] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-36 before:bg-gradient-to-b before:from-[#070605]/80 before:via-[#070605]/35 before:to-transparent before:opacity-0 before:transition-opacity before:duration-700 in-hero:before:opacity-100 in-hero:[text-shadow:0_1px_14px_rgba(0,0,0,0.55)] scrolled:border-b scrolled:border-champagne/10 scrolled:bg-ink/75 scrolled:backdrop-blur-md in-hero:border-transparent in-hero:bg-transparent in-hero:backdrop-blur-none"
+        className="site-header fixed inset-x-0 top-0 z-50 text-cream transition-[color,background-color,backdrop-filter] duration-700 ease-[var(--ease-silk)] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-36 before:bg-gradient-to-b before:from-[#141c12]/80 before:via-[#141c12]/35 before:to-transparent before:opacity-0 before:transition-opacity before:duration-700 in-hero:before:opacity-100 in-hero:[text-shadow:0_1px_14px_rgba(0,0,0,0.55)] scrolled:border-b scrolled:border-champagne/15 scrolled:bg-ink/[0.94] scrolled:backdrop-blur-md in-hero:border-transparent in-hero:bg-transparent in-hero:backdrop-blur-none"
       >
         <div className="container-x flex items-center justify-between py-6 transition-[padding] duration-700 scrolled:py-4">
-          <a href="#top" onClick={go('#top')} className="flex items-center gap-3.5" aria-label="Palmieri & Sena — início">
-            <Monogram className="h-9 w-auto text-champagne" />
-            <Wordmark />
+          {/* Cabeçalho: somente o monograma da marca */}
+          <a href="#top" onClick={go('#top')} className="group flex items-center" aria-label="Palmieri & Sena — início">
+            <BrandMonogram className="h-10 w-auto text-champagne transition-[filter,transform] duration-700 ease-[var(--ease-silk)] group-hover:scale-[1.04] group-hover:drop-shadow-[0_0_10px_rgba(197,164,119,0.45)] md:h-11" />
           </a>
 
           <nav className="hidden items-center gap-10 lg:flex" aria-label="Principal">
@@ -118,8 +117,10 @@ export function Header() {
         </nav>
         <div className="flex flex-col gap-1 text-sm text-cream/60">
           <span className="hairline mb-5 w-16" />
+          <a href={social.whatsapp.href} target="_blank" rel="noopener noreferrer">
+            WhatsApp {contact.whatsapp}
+          </a>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          <span>{contact.phone}</span>
         </div>
       </div>
     </>

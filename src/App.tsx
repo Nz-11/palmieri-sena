@@ -8,7 +8,6 @@ import { Loader } from './components/Loader'
 import { Hero } from './sections/Hero'
 import { Office } from './sections/Office'
 import { Services } from './sections/Services'
-import { Principles } from './sections/Principles'
 import { Team } from './sections/Team'
 import { Contact } from './sections/Contact'
 import { Footer } from './sections/Footer'
@@ -74,9 +73,9 @@ export default function App() {
     const bgTweens = sections.slice(1).map((el, i) =>
       gsap.fromTo(
         pageBg.current,
-        { backgroundColor: () => sections[i].dataset.bg ?? '#080808' },
+        { backgroundColor: () => sections[i].dataset.bg ?? '#253122' },
         {
-          backgroundColor: () => el.dataset.bg ?? '#080808',
+          backgroundColor: () => el.dataset.bg ?? '#253122',
           ease: 'none',
           immediateRender: false,
           scrollTrigger: { trigger: el, start: 'top 72%', end: 'top 38%', scrub: true, invalidateOnRefresh: true },
@@ -108,7 +107,6 @@ export default function App() {
         <div ref={content}>
           <Office />
           <Services />
-          <Principles />
           <Team />
           <Contact />
           <Footer />

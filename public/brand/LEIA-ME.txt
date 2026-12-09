@@ -1,0 +1,9 @@
+Logotipos oficiais da Palmieri & Sena
+
+Coloque aqui os arquivos enviados pelo cliente:
+
+  monograma.svg            -> somente o monograma (cabeçalho, loader, rodapé)
+  logo-palmieri-sena.svg   -> monograma + PALMIERI & SENA (abertura do site)
+
+Os nomes/extensões podem ser alterados em src/content/site.ts (brand.logos).
+Enquanto os arquivos não existirem, o site mostra o símbolo provisório.

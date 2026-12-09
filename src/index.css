@@ -5,15 +5,23 @@
 @custom-variant in-hero (html[data-in-hero] &);
 
 @theme {
-  /* Identidade Palmieri & Sena: preto + dourado */
-  --color-ink: #080808; /* background principal */
-  --color-charcoal: #111111; /* background secundário */
-  --color-card: #161616; /* background de cards */
-  --color-abyss: #080808; /* alias do principal (loader, html) */
-  --color-champagne: #c5a477; /* dourado principal */
+  /* Identidade Palmieri & Sena (PDF oficial): verde institucional + bege,
+     dourado apenas como acabamento (filetes, ícones, detalhes, luz) */
+  --color-ink: #253122; /* verde profundo: fundo principal escuro (Hero → Escritório) */
+  --color-forest: #394b35; /* verde institucional */
+  --color-moss: #59694c; /* verde complementar */
+  --color-sand: #e5d8c8; /* bege */
+  --color-ivory: #fbf7f0; /* off-white */
+  --color-charcoal: #1e281c; /* verde mais profundo (rodapé, profundidade) */
+  --color-card: #2f3e2c; /* superfícies sobre verde */
+  --color-abyss: #1a2318; /* loader e fundo do documento */
+  --color-champagne: #c5a477; /* dourado: acabamento */
   --color-gold-light: #dfc18f; /* dourado claro */
-  --color-cream: #f5f0e8; /* texto principal */
-  --color-ash: #a6a099; /* texto secundário */
+  --color-gold-deep: #8a6d43; /* dourado sobre fundos claros (contraste) */
+  --color-cream: #fbf7f0; /* texto sobre verde */
+  --color-ash: #cdc4b5; /* texto secundário sobre verde */
+  --color-green-ink: #2c3a29; /* texto sobre fundos claros */
+  --color-green-mute: #5d6a55; /* texto secundário sobre fundos claros */
 
   --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
@@ -122,15 +130,15 @@ html.lenis body {
 }
 
 /* Hero: a "câmera" tem a proporção exata de hero.png e cobre o palco.
-   Centralizada pela propriedade `translate` para que o GSAP (transform)
-   aplique zoom e enquadramentos por cima. */
+   A centralização (-50%/-50%) é feita pelo GSAP (xPercent/yPercent): a
+   propriedade CSS `translate` era incorporada pelo GSAP de forma
+   inconsistente e deslocava a escultura em tablets na vertical. */
 .hero-cam {
   position: absolute;
   left: 50%;
   top: 50%;
   width: max(100%, calc(100svh * 1672 / 941));
   aspect-ratio: 1672 / 941;
-  translate: -50% -50%;
   transform-origin: 50% 50%;
 }
 /* Bordas da fotografia dissolvidas no fundo (integração sem emenda) */
@@ -152,13 +160,19 @@ html.lenis body {
   pointer-events: none;
 }
 
+/* ── Verde dos botões de WhatsApp: verde institucional da marca (decisão do
+   cliente: não usar o verde oficial do WhatsApp nos botões) ── */
+:root {
+  --wa-green: #59694c;
+  --wa-green-deep: #394b35;
+}
 
 /* ── Botões flutuantes de contato (WhatsApp / Instagram) ── */
 .float-contact .float-btn {
   opacity: 0;
   transform: translateY(14px) scale(0.92);
   pointer-events: none;
-  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.8), 0 0 0 0 rgba(197, 164, 119, 0);
+  box-shadow: 0 10px 28px -10px rgba(10, 16, 9, 0.7), 0 0 0 0 rgba(197, 164, 119, 0);
   transition:
     opacity 0.9s var(--ease-silk),
     transform 0.9s var(--ease-silk),
@@ -170,19 +184,37 @@ html.lenis body {
   transform: none;
   pointer-events: auto;
 }
+/* filete dourado fino em volta (acabamento) */
 .float-btn-ring {
   background: conic-gradient(from 210deg, #8a6f48, #dfc18f 25%, #8a6f48 50%, #c5a477 75%, #8a6f48);
-  opacity: 0.75;
+  opacity: 0.7;
   transition: opacity 0.6s var(--ease-silk);
 }
+.float-btn-core {
+  background: radial-gradient(120% 120% at 30% 20%, #2f3d2b 0%, #1f2a1d 65%);
+}
+.float-btn-core--wa {
+  background: radial-gradient(120% 120% at 30% 20%, #6f8160 0%, var(--wa-green) 40%, var(--wa-green-deep) 100%);
+}
 .float-btn-sheen {
-  background: linear-gradient(105deg, transparent 30%, rgba(223, 193, 143, 0.28) 50%, transparent 70%);
+  background: linear-gradient(105deg, transparent 30%, rgba(223, 193, 143, 0.32) 50%, transparent 70%);
   transition: transform 0.9s var(--ease-silk);
+}
+/* pulso discreto do WhatsApp: um halo verde que se expande de tempos em tempos */
+.float-btn-pulse {
+  border: 1px solid rgba(197, 164, 119, 0.55);
+  animation: wa-pulse 4.8s var(--ease-silk) 2.4s infinite;
+  opacity: 0;
+}
+@keyframes wa-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  45% { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.55); opacity: 0; }
 }
 @media (hover: hover) {
   .float-contact[data-show] .float-btn:hover {
     transform: scale(1.07);
-    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.85), 0 0 22px -2px rgba(197, 164, 119, 0.45);
+    box-shadow: 0 12px 30px -10px rgba(10, 16, 9, 0.75), 0 0 22px -2px rgba(197, 164, 119, 0.45);
     transition-delay: 0s;
   }
   .float-btn:hover .float-btn-ring {
@@ -202,11 +234,14 @@ html.lenis body {
     transition: opacity 0.3s linear;
     transform: none !important;
   }
+  .float-btn-pulse {
+    animation: none;
+  }
 }
 
-/* ── Nossos Serviços: cards ── */
+/* ── Nossos Serviços: cards (sobre off-white) ── */
 .service-card {
-  box-shadow: 0 20px 40px -28px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 24px 44px -32px rgba(37, 49, 34, 0.45);
   transition:
     transform 0.7s var(--ease-silk),
     border-color 0.7s var(--ease-silk),
@@ -215,33 +250,38 @@ html.lenis body {
 @media (hover: hover) {
   .service-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(197, 164, 119, 0.45);
+    border-color: rgba(197, 164, 119, 0.6);
     box-shadow:
-      0 30px 50px -30px rgba(0, 0, 0, 0.95),
-      0 0 40px -12px rgba(197, 164, 119, 0.28);
+      0 34px 54px -32px rgba(37, 49, 34, 0.55),
+      0 0 0 1px rgba(197, 164, 119, 0.18);
   }
 }
+/* Botões verdes de WhatsApp: verde institucional com brilho dourado no hover */
 .service-cta {
-  background: linear-gradient(135deg, #dfc18f 0%, #c5a477 45%, #a8875a 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.45), 0 8px 20px -12px rgba(197, 164, 119, 0.6);
+  background: linear-gradient(135deg, #6a7b5b 0%, var(--wa-green) 40%, var(--wa-green-deep) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.18), inset 0 0 0 1px rgba(197, 164, 119, 0.35), 0 10px 22px -14px rgba(37, 49, 34, 0.7);
   transition:
     filter 0.5s var(--ease-silk),
-    box-shadow 0.5s var(--ease-silk);
+    box-shadow 0.5s var(--ease-silk),
+    transform 0.5s var(--ease-silk);
 }
 .service-cta::before {
   content: '';
   position: absolute;
   inset: 0;
   translate: -110% 0;
-  background: linear-gradient(105deg, transparent 30%, rgba(255, 248, 230, 0.55) 50%, transparent 70%);
+  background: linear-gradient(105deg, transparent 30%, rgba(223, 193, 143, 0.4) 50%, transparent 70%);
   transition: translate 0.9s var(--ease-silk);
 }
 .service-cta:hover {
-  filter: brightness(1.06);
-  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.5), 0 10px 26px -10px rgba(197, 164, 119, 0.75);
+  filter: brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.22), inset 0 0 0 1px rgba(197, 164, 119, 0.7), 0 14px 28px -14px rgba(37, 49, 34, 0.8);
 }
 .service-cta:hover::before {
   translate: 110% 0;
+}
+.service-cta:active {
+  transform: scale(0.98);
 }
 @media (prefers-reduced-motion: reduce) {
   .service-card,

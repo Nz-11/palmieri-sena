@@ -13,6 +13,18 @@ export const brand = {
   first: 'Palmieri',
   second: 'Sena',
   descriptor: 'Advocacia',
+  /**
+   * LOGOTIPOS OFICIAIS — coloque os arquivos enviados pelo cliente em
+   * /public/brand/ com estes nomes (SVG de preferência; PNG transparente
+   * também funciona, basta ajustar a extensão aqui). Enquanto o arquivo
+   * não existir, o site exibe o símbolo provisório no mesmo espaço.
+   */
+  logos: {
+    /** somente o monograma — usado no cabeçalho, loader e rodapé */
+    monogram: '/brand/monograma.svg',
+    /** monograma + PALMIERI & SENA — aplicação de destaque (abertura do site) */
+    full: '/brand/logo-palmieri-sena.svg',
+  },
 }
 
 export const nav = [
@@ -23,34 +35,36 @@ export const nav = [
 ]
 
 export const hero = {
-  headline: ['O peso exato', 'de cada decisão.'],
-  intro:
-    'Advocacia estratégica conduzida com rigor técnico, discrição absoluta e a serenidade de quem examina cada detalhe antes de agir.',
   scrollLabel: 'Role para explorar',
   // Frases que surgem enquanto a estátua gira
+  // Texto do cliente: "Palmieri & Sena busca enxergar além, compreendendo cada
+  // detalhe e encontrando o melhor caminho para o seu caso." (quebrado em linhas)
   chapterOne: {
     eyebrow: 'Perspectiva',
-    lines: ['Todo caso tem', 'mais de um ângulo.'],
-    accent: 'Nós examinamos todos.',
+    lines: ['Palmieri & Sena busca', 'enxergar além, compreendendo', 'cada detalhe e encontrando', 'o melhor caminho', 'para o seu caso.'],
+    /** linhas exibidas em dourado/itálico */
+    accentFrom: 3,
   },
   chapterTwo: {
     eyebrow: 'Fundamentos',
-    words: ['Rigor', 'Discrição', 'Estratégia'],
+    words: ['Excelência', 'Transparência', 'Compromisso'],
   },
+  // "Cada caso exige uma análise própria e uma estratégia bem definida."
   outro: {
     eyebrow: '01 — O Escritório',
-    lines: ['Uma advocacia', 'construída sobre', 'critério e permanência.'],
+    lines: ['Cada caso exige', 'uma análise própria e', 'uma estratégia bem definida.'],
   },
 }
 
 export const office = {
   eyebrow: 'O Escritório',
-  lead:
-    'A Palmieri & Sena nasce da convicção de que boas decisões jurídicas exigem tempo para compreender, precisão para agir e coragem para sustentar o que é justo.',
+  lead: 'A Palmieri & Sena surgiu do desejo de construir uma advocacia que colocasse as pessoas no centro de cada atuação.',
   body: [
-    'Atuamos de forma próxima e reservada, com atenção integral a cada cliente. Cada demanda é estudada sob múltiplas perspectivas, para que a estratégia escolhida seja também a mais segura.',
-    '[EDITAR] Espaço para a história do escritório: fundação, trajetória dos sócios, cidades de atuação e marcos relevantes.',
+    'À frente do escritório está Letícia Palmieri, CEO e fundadora, cuja trajetória profissional em diferentes escritórios de advocacia permitiu conhecer distintas formas de exercer a profissão e desenvolver uma percepção própria sobre o que realmente importa na relação entre advogado e cliente.',
+    'Dessa experiência nasceu a vontade de construir um escritório com identidade própria, pautado pela proximidade, pela escuta e pela responsabilidade, sem abrir mão da técnica e da estratégia necessárias a cada caso.',
   ],
+  /** trecho do texto destacado tipograficamente (não altera o texto) */
+  highlight: 'Letícia Palmieri',
   signature: 'Palmieri & Sena',
   images: {
     primary: null as string | null, // ex.: '/images/escritorio-fachada.jpg'
@@ -176,29 +190,6 @@ export const services = {
   ] satisfies ServiceArea[],
 }
 
-export const principles = {
-  eyebrow: 'Diferenciais',
-  title: ['Princípios que', 'orientam cada', 'movimento.'],
-  items: [
-    {
-      title: 'Rigor técnico',
-      text: 'Fundamentação sólida, pesquisa aprofundada e atenção a cada detalhe processual. Nada é deixado ao acaso.',
-    },
-    {
-      title: 'Discrição',
-      text: 'Sigilo e reserva como parte do método. A confiança do cliente é preservada em todas as etapas.',
-    },
-    {
-      title: 'Visão estratégica',
-      text: 'Antecipamos cenários e avaliamos riscos antes de agir, para que cada decisão sirva ao objetivo maior.',
-    },
-    {
-      title: 'Proximidade',
-      text: 'Atendimento direto com os responsáveis pelo caso, comunicação clara e acompanhamento constante.',
-    },
-  ],
-}
-
 export type TeamMember = {
   name: string
   /** nome quebrado em linhas para a composição tipográfica */
@@ -209,16 +200,8 @@ export type TeamMember = {
   role: string
   /** ex.: 'OAB/SP 000.000' — null oculta */
   registry: string | null
-  /** destaque numérico (ex.: { value: '10', label: 'anos de experiência jurídica' }) — null oculta */
-  experience: { value: string; label: string } | null
-  /** apresentação curta */
+  /** apresentação da profissional */
   intro: string
-  /** texto institucional em blocos curtos; trechos entre *asteriscos* aparecem em dourado */
-  blocks: string[]
-  /** frase de destaque — null oculta */
-  quote: string | null
-  /** mensagem pré-preenchida do botão de WhatsApp */
-  whatsappMessage: string
   /** reservado para o futuro; a seção atual não exibe fotografia */
   photo: string | null
 }
@@ -229,41 +212,30 @@ export type TeamMember = {
  */
 export const team = {
   eyebrow: { one: 'Nossa profissional', many: 'Nossos profissionais' },
-  cta: 'Fale com a advogada',
   members: [
     {
-      name: 'Lethicia Palmieri Sena Oliveira',
-      nameLines: ['Lethicia', 'Palmieri Sena', 'Oliveira'],
+      name: 'Letícia Palmieri Sena Oliveira',
+      nameLines: ['Letícia', 'Palmieri Sena', 'Oliveira'],
       highlightLine: 1,
       role: 'Advocacia com excelência, estratégia e atendimento humanizado.',
       registry: null, // [EDITAR] ex.: 'OAB/SP 000.000'
-      experience: { value: '10', label: 'anos de experiência jurídica' },
       intro:
         'Advogada com 10 anos de experiência na área jurídica. Tenho como objetivo um atendimento acolhedor e personalizado. Prezo por uma advocacia com profissionalismo, qualidade e excelência.',
-      blocks: [
-        'Tenho como missão auxiliar o cliente no *momento de transição* de uma forma menos gravosa.',
-        'Desde o primeiro contato, um atendimento *ágil e humanizado*, visando celeridade e na melhor solução ao caso concreto apresentado.',
-        'O objetivo é fazer o melhor, o diferente, pois solucionar problemas é o que nos motiva a trabalhar com empenho e dedicação, com *inteligência jurídica e estratégias inovadoras*.',
-      ],
-      quote: 'Solucionar problemas é o que nos motiva.',
-      whatsappMessage: 'Olá! Gostaria de agendar um atendimento com a Dra. Lethicia Palmieri Sena Oliveira.',
       photo: null,
     },
   ] satisfies TeamMember[],
 }
 
-/** [EDITAR] Contato — substitua todos os dados abaixo. */
+/** Contato (textos do cliente). */
 export const contact = {
   eyebrow: 'Contato',
-  title: ['Conversemos', 'sobre o seu caso.'],
-  text: 'Atendimento reservado, mediante agendamento. Retornamos todas as mensagens com a atenção que cada assunto merece.',
+  title: 'Toda boa estratégia começa com uma conversa.',
+  text: 'Nosso primeiro contato é dedicado a compreender suas necessidades e conhecer as particularidades do seu caso.',
   cta: 'Agendar uma conversa',
-  email: 'contato@seudominio.com.br',
-  phone: '+55 (00) 0000-0000',
-  whatsapp: '+55 (00) 00000-0000',
-  address: ['Endereço, número — complemento', 'Bairro · Cidade/UF', 'CEP 00000-000'],
-  hours: 'Segunda a sexta, das 9h às 18h',
-  mapUrl: null as string | null, // ex.: link do Google Maps
+  email: 'palmieriesena@gmail.com',
+  whatsapp: '(11) 91600-6945',
+  coverage: 'Atendemos em todo o Brasil.',
+  hours: 'Segunda a sexta, das 08h às 19h.',
 }
 
 /** Botões flutuantes de contato (canto inferior direito). */
@@ -279,5 +251,6 @@ export const social = {
 }
 
 export const footer = {
-  legal: '[EDITAR] Razão social · Registro OAB/UF nº 0000',
+  /** razão social / registro OAB — null oculta. ex.: 'Razão social · OAB/SP nº 0000' */
+  legal: null as string | null,
 }

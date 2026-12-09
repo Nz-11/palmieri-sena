@@ -32,7 +32,7 @@ src/
   lib/                     gsap (plugins), Lenis, reduced-motion, reveals
   components/Dust.tsx      poeira dourada em canvas (camada de profundidade)
   sections/Hero.tsx        câmera simulada + timeline de scroll
-  sections/*               Escritório, Áreas, Diferenciais, Equipe, Contato
+  sections/*               Escritório, Áreas, Profissional, Contato, Rodapé
 ```
 
 ## Hero
@@ -43,25 +43,39 @@ Camadas: fotografia (câmera → deriva → paralaxe do ponteiro) · luz dourada
 
 Abertura: escuridão → a luz percorre o bronze enquanto a câmera recua → assinatura, headline e interface surgem em sequência.
 
-Scroll (reversível, scrub direto): 0–20% marca e headline se afastam · 25–45% close no rosto vendado + "Todo caso tem mais de um ângulo" · 50–72% a câmera desliza para a balança + "Rigor / Discrição / Estratégia" · 74–100% a fotografia se recolhe num quadro editorial com filete dourado sobre o preto e "O Escritório" surge.
+Scroll (reversível, scrub direto): 0–20% a marca se afasta · 25–45% close no rosto vendado + "Palmieri & Sena busca enxergar além…" · 50–72% a câmera desliza para a balança + "Excelência / Transparência / Compromisso" · 74–100% a fotografia se recolhe num quadro editorial com filete dourado sobre o verde e "Cada caso exige uma análise própria…" surge.
 
 Desktop e mobile têm enquadramentos próprios (`SHOTS.desktop` / `SHOTS.mobile`).
 
-## Direção visual — preto + dourado
+## Direção visual — verde institucional + bege, dourado como acabamento
+
+Paleta do PDF oficial da marca. O dourado aparece apenas em filetes, contornos, ícones, pequenos destaques tipográficos e na luz animada da Hero.
 
 | Token | Cor | Uso |
 |---|---|---|
-| `ink` | `#0A0A0A` | Preto principal (Escritório, Diferenciais) |
-| `charcoal` | `#141414` / `#121212` | Carvão (Áreas de atuação, Equipe) — profundidade entre seções |
-| `abyss` | `#050505` | Preto profundo (Contato, Rodapé) |
-| `champagne` | `#C5A477` | Dourado: filetes, números, eyebrows, CTA |
-| `gold-light` | `#D8BB8A` | Dourado claro: hover e CTA |
-| `cream` | `#F5EEE5` | Textos e títulos |
-| `ash` | `#A5A19A` | Textos secundários |
+| `forest` | `#394B35` | Verde institucional (seção Profissional, títulos sobre fundos claros) |
+| `moss` | `#59694C` | Verde complementar (botões de WhatsApp, destaques) |
+| `ink` | `#253122` | Verde profundo (fim da Hero, O Escritório, header) |
+| `charcoal` | `#1E281C` | Verde mais profundo (rodapé) |
+| `ivory` / `cream` | `#FBF7F0` | Off-white (Serviços; texto sobre verde) |
+| `sand` | `#E5D8C8` | Bege (Contato) |
+| `champagne` | `#C5A477` | Dourado de acabamento |
+| `gold-deep` | `#8A6D43` | Dourado sobre fundos claros (contraste) |
 
-A Hero mantém sua estética original (fundo `#0e0d0c`, bronze e luz dourada) e, ao final, a fotografia se recolhe num quadro com filete dourado enquanto um brilho dourado se abre e o fundo assenta no preto do site.
+Ritmo das seções: Hero (verde profundo) → O Escritório (verde profundo) → Serviços (off-white) → Profissional (verde institucional) → Contato (bege) → Rodapé (verde mais profundo). A cor de cada seção fica em `data-bg` e o GSAP interpola a camada fixa `.page-bg` entre elas.
 
-O fundo da página é uma única camada fixa (`.page-bg`). Cada seção declara sua cor em `data-bg` e o GSAP interpola entre preto e carvão conforme a seção entra na tela (scrub, reversível). Brilhos dourados discretos (Diferenciais, Contato) evitam que as seções pareçam idênticas.
+Na Hero, um véu verde em modo `screen` eleva apenas os pretos da fotografia ao verde profundo, preservando o bronze e as luzes douradas.
+
+Todos os botões de WhatsApp usam o verde institucional (`--wa-green` / `--wa-green-deep` em `src/index.css`), por decisão do cliente, e não o verde oficial do WhatsApp. Número: +55 11 91600-6945 (`social.whatsapp` em `src/content/site.ts`).
+
+## Logotipos oficiais
+
+Os arquivos do cliente entram em `public/brand/` (ver `public/brand/LEIA-ME.txt`):
+
+- `monograma.svg`: somente o monograma (cabeçalho, loader, rodapé)
+- `logo-palmieri-sena.svg`: monograma + PALMIERI & SENA (abertura do site e rodapé)
+
+Enquanto não existirem, o site exibe o símbolo provisório no mesmo espaço. Caminhos em `src/content/site.ts` → `brand.logos`.
 
 ## Performance e acessibilidade
 

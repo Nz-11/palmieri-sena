@@ -1,20 +1,33 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { gsap } from '../lib/gsap'
-import { Monogram } from './brand/Monogram'
+import { BrandMonogram } from './brand/Monogram'
 
 /** Abertura: o símbolo é desenhado enquanto a imagem da Hero carrega. */
 export function Loader({ ready, onDone }: { ready: boolean; onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null)
   const bar = useRef<HTMLSpanElement>(null)
   const idle = useRef<gsap.core.Tween | null>(null)
+  const ctx = useRef<gsap.Context | null>(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from('[data-loader-mark] path', { strokeDasharray: 140, strokeDashoffset: 140, duration: 2, ease: 'power2.inOut', stagger: 0.12 })
+    ctx.current = gsap.context(() => {
+      gsap.from('[data-loader-mark]', { autoAlpha: 0, scale: 0.94, duration: 1.6, ease: 'power2.out' })
       gsap.from('[data-loader-text]', { autoAlpha: 0, y: 10, duration: 1.2, delay: 0.4 })
       idle.current = gsap.fromTo(bar.current, { scaleX: 0 }, { scaleX: 0.7, duration: 3.5, ease: 'power2.out' })
     }, root)
-    return () => ctx.revert()
+    return () => {
+      ctx.current?.revert()
+      ctx.current = null
+    }
+  }, [])
+
+  // o traço é desenhado no símbolo provisório (SVG) assim que ele é montado;
+  // o arquivo oficial, quando existir, apenas surge com o fade acima
+  const drawMark = useCallback((official: boolean) => {
+    if (official) return
+    ctx.current?.add(() => {
+      gsap.from('[data-loader-mark] path', { strokeDasharray: 140, strokeDashoffset: 140, duration: 2, ease: 'power2.inOut', stagger: 0.12 })
+    })
   }, [])
 
   useEffect(() => {
@@ -32,8 +45,8 @@ export function Loader({ ready, onDone }: { ready: boolean; onDone: () => void }
   return (
     <div ref={root} className="fixed inset-0 z-[80] flex items-center justify-center bg-abyss text-cream" aria-hidden>
       <div data-loader-inner className="flex flex-col items-center">
-        <span data-loader-mark>
-          <Monogram className="h-16 w-auto text-champagne" />
+        <span data-loader-mark className="block">
+          <BrandMonogram className="h-16 w-auto text-champagne" onResolve={drawMark} />
         </span>
         <span data-loader-text className="mt-7 font-serif text-sm tracking-[0.42em] uppercase">
           Palmieri &amp; Sena
