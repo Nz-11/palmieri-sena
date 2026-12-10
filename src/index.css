@@ -189,6 +189,11 @@ html.lenis body {
   opacity: 0.7;
   transition: opacity 0.6s var(--ease-silk);
 }
+/* WhatsApp: aro na própria cor do WhatsApp, sem dourado */
+.float-btn-ring--wa {
+  background: var(--wa-green-deep);
+  opacity: 1;
+}
 .float-btn-core {
   background: radial-gradient(120% 120% at 30% 20%, #2f3d2b 0%, #1f2a1d 65%);
 }
@@ -197,11 +202,14 @@ html.lenis body {
 }
 .float-btn-sheen {
   background: linear-gradient(105deg, transparent 30%, rgba(223, 193, 143, 0.32) 50%, transparent 70%);
+}
+.float-btn-core--wa + span .float-btn-sheen {
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
   transition: transform 0.9s var(--ease-silk);
 }
 /* pulso discreto do WhatsApp: um halo verde que se expande de tempos em tempos */
 .float-btn-pulse {
-  border: 1px solid rgba(197, 164, 119, 0.55);
+  border: 1px solid rgba(37, 211, 102, 0.6);
   animation: wa-pulse 4.8s var(--ease-silk) 2.4s infinite;
   opacity: 0;
 }

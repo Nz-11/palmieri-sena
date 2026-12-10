@@ -22,9 +22,9 @@ function FloatButton({ href, label, index, wa = false, children }: { href: strin
       className="float-btn group relative flex size-12 items-center justify-center rounded-full md:size-[3.5rem]"
       style={{ '--i': index } as CSSProperties}
     >
-      {/* halo discreto (WhatsApp) + filete dourado + núcleo verde */}
+      {/* halo discreto (WhatsApp) + filete (dourado; verde no WhatsApp) + núcleo */}
       {wa && <span aria-hidden className="float-btn-pulse absolute inset-0 rounded-full" />}
-      <span aria-hidden className="float-btn-ring absolute inset-0 rounded-full" />
+      <span aria-hidden className={`float-btn-ring absolute inset-0 rounded-full ${wa ? 'float-btn-ring--wa' : ''}`} />
       <span aria-hidden className={`float-btn-core absolute inset-[1.5px] rounded-full ${wa ? 'float-btn-core--wa' : ''}`} />
       {/* reflexo que atravessa no hover */}
       <span aria-hidden className="absolute inset-[1.5px] overflow-hidden rounded-full">
