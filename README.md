@@ -54,7 +54,7 @@ Paleta do PDF oficial da marca. O dourado aparece apenas em filetes, contornos, 
 | Token | Cor | Uso |
 |---|---|---|
 | `forest` | `#394B35` | Verde institucional (seção Profissional, títulos sobre fundos claros) |
-| `moss` | `#59694C` | Verde complementar (botões de WhatsApp, destaques) |
+| `moss` | `#59694C` | Verde complementar (destaques) |
 | `ink` | `#253122` | Verde profundo (fim da Hero, O Escritório, header) |
 | `charcoal` | `#1E281C` | Verde mais profundo (rodapé) |
 | `ivory` / `cream` | `#FBF7F0` | Off-white (Serviços; texto sobre verde) |
@@ -66,7 +66,7 @@ Ritmo das seções: Hero (verde profundo) → O Escritório (verde profundo) →
 
 Na Hero, um véu verde em modo `screen` eleva apenas os pretos da fotografia ao verde profundo, preservando o bronze e as luzes douradas.
 
-Todos os botões de WhatsApp usam o verde institucional (`--wa-green` / `--wa-green-deep` em `src/index.css`), por decisão do cliente, e não o verde oficial do WhatsApp. Número: +55 11 91600-6945 (`social.whatsapp` em `src/content/site.ts`).
+Todos os botões de WhatsApp usam o verde oficial do WhatsApp (`--wa-green` / `--wa-green-deep` em `src/index.css`). Número: +55 11 91600-6945 (`social.whatsapp` em `src/content/site.ts`).
 
 ## Logotipos oficiais
 
