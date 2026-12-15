@@ -17,7 +17,7 @@ npm run preview
 |---|---|
 | Todos os textos, áreas de atuação, equipe, contato | `src/content/site.ts` (itens `[EDITAR]`) |
 | Fotos do escritório / equipe | coloque em `public/images/` e informe o caminho em `site.ts` |
-| Símbolo da marca (provisório) | `src/components/brand/Monogram.tsx` |
+| Logotipos oficiais | `public/brand/` (caminhos em `brand.logos`, `src/content/site.ts`) |
 | Cores e fontes | `src/index.css` (`@theme`) |
 | Rotação da estátua (Hero) | quadros em `public/hero-frames/`, gerados de um vídeo: `sh scripts/extract-hero-frames.sh assets/<video>.mp4` |
 | Trecho do scroll em que a estátua gira | `SPIN` em `src/sections/Hero.tsx` |

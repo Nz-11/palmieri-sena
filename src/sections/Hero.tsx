@@ -501,7 +501,7 @@ export function Hero({ reduced, play, onReady }: Props) {
                 <LogoSlot
                   src={brand.logos.full}
                   alt=""
-                  className="w-[72vw] max-w-[26rem] object-contain drop-shadow-[0_6px_30px_rgba(0,0,0,0.45)] md:w-[30vw] md:max-w-[30rem]"
+                  className="w-[72vw] max-w-[min(26rem,31svh)] object-contain drop-shadow-[0_6px_30px_rgba(0,0,0,0.45)] md:w-[27vw] md:min-w-[15rem] md:max-w-[30rem]"
                   fallback={
                     <div aria-hidden className="flex flex-col items-center md:items-start">
                       <BrandMonogram className="mb-3 h-11 w-auto text-champagne md:mb-8 md:h-[5.5vw] md:max-h-24 md:min-h-14" />

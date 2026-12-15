@@ -64,10 +64,10 @@ export function Header() {
         data-intro="header"
         className="site-header fixed inset-x-0 top-0 z-50 text-cream transition-[color,background-color,backdrop-filter] duration-700 ease-[var(--ease-silk)] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-z-10 before:h-36 before:bg-gradient-to-b before:from-[#141c12]/80 before:via-[#141c12]/35 before:to-transparent before:opacity-0 before:transition-opacity before:duration-700 in-hero:before:opacity-100 in-hero:[text-shadow:0_1px_14px_rgba(0,0,0,0.55)] scrolled:border-b scrolled:border-champagne/15 scrolled:bg-ink/[0.94] scrolled:backdrop-blur-md in-hero:border-transparent in-hero:bg-transparent in-hero:backdrop-blur-none"
       >
-        <div className="container-x flex items-center justify-between py-6 transition-[padding] duration-700 scrolled:py-4">
+        <div className="container-x flex items-center justify-between py-4 transition-[padding] duration-700 scrolled:py-2">
           {/* Cabeçalho: somente o monograma da marca */}
           <a href="#top" onClick={go('#top')} className="group flex items-center" aria-label="Palmieri & Sena — início">
-            <BrandMonogram className="h-10 w-auto text-champagne transition-[filter,transform] duration-700 ease-[var(--ease-silk)] group-hover:scale-[1.04] group-hover:drop-shadow-[0_0_10px_rgba(197,164,119,0.45)] md:h-11" />
+            <BrandMonogram className="h-14 w-auto text-champagne transition-[filter,transform] duration-700 ease-[var(--ease-silk)] group-hover:scale-[1.04] group-hover:drop-shadow-[0_0_10px_rgba(197,164,119,0.45)] md:h-16" />
           </a>
 
           <nav className="hidden items-center gap-10 lg:flex" aria-label="Principal">

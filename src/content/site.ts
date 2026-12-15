@@ -21,9 +21,9 @@ export const brand = {
    */
   logos: {
     /** somente o monograma — usado no cabeçalho, loader e rodapé */
-    monogram: '/brand/monograma.svg',
+    monogram: '/brand/monograma.png',
     /** monograma + PALMIERI & SENA — aplicação de destaque (abertura do site) */
-    full: '/brand/logo-palmieri-sena.svg',
+    full: '/brand/logo-palmieri-sena.png',
   },
 }
 

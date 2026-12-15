@@ -46,7 +46,7 @@ export function Loader({ ready, onDone }: { ready: boolean; onDone: () => void }
     <div ref={root} className="fixed inset-0 z-[80] flex items-center justify-center bg-abyss text-cream" aria-hidden>
       <div data-loader-inner className="flex flex-col items-center">
         <span data-loader-mark className="block">
-          <BrandMonogram className="h-16 w-auto text-champagne" onResolve={drawMark} />
+          <BrandMonogram className="h-28 w-auto text-champagne" onResolve={drawMark} />
         </span>
         <span data-loader-text className="mt-7 font-serif text-sm tracking-[0.42em] uppercase">
           Palmieri &amp; Sena
